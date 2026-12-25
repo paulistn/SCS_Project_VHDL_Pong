@@ -119,7 +119,7 @@ begin
                     state <= RUN;
                 end if;
             when RUN =>
-                we <= '0';
+                we <= '1';
                 wr_addr <= std_logic_vector(addr);
                 wr_data <= colour;
                 addr <= addr + 1;
