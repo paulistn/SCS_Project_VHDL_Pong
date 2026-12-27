@@ -19,7 +19,7 @@ entity PowerSequenceInitializer is
 end PowerSequenceInitializer;
 
 architecture Behavioral of PowerSequenceInitializer is
-type state_type is(IDLE, PMODEN_ON , RES_LOW, RES_HIGH, SEND_CMD, WAIT_SPI, LAST_BYTE, VCCEN_ON, DISPLAY_ON, WAIT_ON, WAIT_DISPLAY, DONE, SEND_OFF, WAIT_OFF, PMODEN_OFF, VCCEN_OFF);
+type state_type is(IDLE, PMODEN_ON , RES_LOW, RES_HIGH, SEND_CMD, WAIT_SPI, VCCEN_ON, DISPLAY_ON, WAIT_ON, WAIT_DISPLAY, DONE, SEND_OFF, WAIT_OFF, PMODEN_OFF, VCCEN_OFF);
 signal state: state_type; 
 
 constant ROM_LAST : integer := 37;

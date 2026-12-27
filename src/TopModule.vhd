@@ -21,7 +21,7 @@ end TopModule;
 
 architecture Behavioral of TopModule is
 
-signal rst, frame_done, render_done, init_done, render_start, we, spi_done, spi_dc_streamer, spi_start_streamer, timer_start, timer_done, spi_dc_init, spi_start_init, spi_start, spi_dc : std_logic;
+signal rst, sw_d, btnu_d, btnd_d, btnl_d, btnr_d, btnc_d, frame_done, render_done, init_done, render_start, we, spi_done, spi_dc_streamer, spi_start_streamer, timer_start, timer_done, spi_dc_init, spi_start_init, spi_start, spi_dc : std_logic;
 signal scene, score_l, score_r : std_logic_vector(1 downto 0);
 signal ball_x : std_logic_vector(6 downto 0);
 signal ball_y, paddle_l_y, paddle_r_y : std_logic_vector(5 downto 0);
@@ -33,17 +33,59 @@ begin
 
 rst <= not rstn;
 
+db_sw: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => sw, 
+    dout => sw_d
+);
+
+db_u: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => btnu, 
+    dout => btnu_d
+);
+
+db_d: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => btnd, 
+    dout => btnd_d
+);
+
+db_l: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => btnl, 
+    dout => btnl_d
+);
+
+db_r: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => btnr, 
+    dout => btnr_d
+);
+
+db_c: entity work.InputCond port map(
+    clk => clk, 
+    rst => rst, 
+    din => btnc, 
+    dout => btnc_d
+);
+
 gt: entity WORK.GameTop port map(
     clk => clk,
     rst => rst,
     frame_done => frame_done,
     render_done => render_done,
     init_done => init_done,
-    btn_c => btnc,
-    l_up => btnu,
-    l_down => btnl,
-    r_up => btnr,
-    r_down => btnd,
+    btn_c => btnc_d,
+    l_up => btnu_d,
+    l_down => btnl_d,
+    r_up => btnr_d,
+    r_down => btnd_d,
     render_start => render_start,
     scene => scene,
     ball_x => ball_x,
@@ -106,7 +148,7 @@ init: entity WORK.PowerSequenceInitializer port map(
     clk => clk,
     init_done => init_done,
     pmoden => pmoden,
-    switch => sw,
+    switch => sw_d,
     res => res,
     timer_done => timer_done,
     timer_start => timer_start,      
