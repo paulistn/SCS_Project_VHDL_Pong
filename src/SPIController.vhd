@@ -44,7 +44,7 @@ begin
     dc <= '0';
     spi_done <= '0';
   elsif rising_edge(clk) then
-    if state=IDLE then
+    if state=IDLE or half_tick = '1' then
       tick_cnt <= 0;
     else
       tick_cnt <= tick_cnt+1;

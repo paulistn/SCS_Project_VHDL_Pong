@@ -12,7 +12,7 @@ entity GameTop is
            l_down : in STD_LOGIC;
            r_up : in STD_LOGIC;
            r_down : in STD_LOGIC;
-           render_start : in STD_LOGIC;
+           render_start : out STD_LOGIC;
            scene : out STD_LOGIC_VECTOR(1 downto 0);
            ball_x : out STD_LOGIC_VECTOR(6 downto 0);
            ball_y : out STD_LOGIC_VECTOR(5 downto 0);

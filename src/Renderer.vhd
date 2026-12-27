@@ -15,7 +15,7 @@ entity Renderer is
            score_r : in STD_LOGIC_VECTOR(1 downto 0);
            render_done : out STD_LOGIC;
            we : out STD_LOGIC;
-           wr_addr : out STD_LOGIC_VECTOR (12 downto 0); --94*64 = 6144 pixels to draw
+           wr_addr : out STD_LOGIC_VECTOR (12 downto 0); --96*64 = 6144 pixels to draw
            wr_data : out STD_LOGIC_VECTOR (15 downto 0));
 end Renderer;
 

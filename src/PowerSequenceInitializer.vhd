@@ -1,35 +1,6 @@
-----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
--- Create Date: 11/17/2026 02:58:27 PM
--- Design Name: 
--- Module Name: PowerSequenceInitializer - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
-----------------------------------------------------------------------------------
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
 
 entity PowerSequenceInitializer is
   Port (rst : in STD_LOGIC;
@@ -44,12 +15,11 @@ entity PowerSequenceInitializer is
            spi_dc : out STD_LOGIC;
            spi_start : out STD_LOGIC;
            spi_done : in STD_LOGIC;
-           vccen : out STD_LOGIC;
-           idx : out STD_LOGIC_VECTOR(5 downto 0) );
+           vccen : out STD_LOGIC);
 end PowerSequenceInitializer;
 
 architecture Behavioral of PowerSequenceInitializer is
-type state_type is(IDLE, PMODEN_ON , RES_LOW, RES_HIGH, SEND_CMD, WAIT_SPI, LAST_BYTE, VCCEN_ON, DISPLAY_ON,WAIT_ON, DONE, SEND_OFF, WAIT_OFF, PMODEN_OFF, VCCEN_OFF);
+type state_type is(IDLE, PMODEN_ON , RES_LOW, RES_HIGH, SEND_CMD, WAIT_SPI, LAST_BYTE, VCCEN_ON, DISPLAY_ON, WAIT_ON, WAIT_DISPLAY, DONE, SEND_OFF, WAIT_OFF, PMODEN_OFF, VCCEN_OFF);
 signal state: state_type; 
 
 constant ROM_LAST : integer := 37;
@@ -63,8 +33,6 @@ constant ROM_LAST : integer := 37;
 signal idx_i: integer range 0 to ROM_LAST := 0;
 
 begin
-
-idx<=std_logic_vector(to_unsigned(idx_i,6));
 
 prc: process (clk,rst)
 begin
@@ -91,19 +59,22 @@ if rst='1' then
           pmoden<='1';
           timer_start<='1';
           if (timer_done='1') then
+            timer_start <= '0';
             state<=RES_LOW;
            end if;
         when RES_LOW =>
             res<='0';
             timer_start<='1';
             if (timer_done='1') then
+                timer_start <= '0';
                 state<=RES_HIGH;
             end if;
         when RES_HIGH=>
             res<='1';
             timer_start<='1';
             if (timer_done='1') then
-              state<=SEND_CMD;
+                timer_start <= '0';
+                state<=SEND_CMD;
             end if;
         when SEND_CMD =>
             spi_byte <= rom(idx_i);
@@ -122,16 +93,25 @@ if rst='1' then
            end if;
          when VCCEN_ON =>
             vccen<='1';
-            state<=DISPLAY_ON;
+            timer_start <= '1';
+            if timer_done = '1' then
+                timer_start <= '0';
+                state<=DISPLAY_ON;
+            end if;
          when DISPLAY_ON =>
             spi_byte <= x"AF";
             spi_dc<= '0';
             spi_start <='1';
             state<=WAIT_ON;
          when WAIT_ON=>
-            timer_start<='1';
-            if (spi_done='1' and timer_done='1') then
-                state<=DONE;
+            if spi_done='1' then
+                state<=WAIT_DISPLAY;
+            end if;
+         when WAIT_DISPLAY =>
+            timer_start <= '1';
+            if timer_done = '1' then
+                timer_start <= '0';
+                state <= DONE;
             end if;
          when DONE=>
             init_done<='1';
@@ -153,6 +133,7 @@ if rst='1' then
             vccen<='0';
             timer_start<='1';
             if timer_done='1' then
+                timer_start <= '0';
                 state<=PMODEN_OFF;
             end if;
          when PMODEN_OFF=>

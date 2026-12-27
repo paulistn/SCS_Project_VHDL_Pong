@@ -98,6 +98,7 @@ begin
         score_r_i <= 0;
         scored <= '0';
         serve_cnt <= 0;
+        btn_prev <= '0';
     elsif rising_edge(clk) then
         if update='1' then
             btn_prev <= btn_c;

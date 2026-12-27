@@ -7,7 +7,7 @@ entity FrameBuffer is
            we : in STD_LOGIC;
            wr_addr : in STD_LOGIC_VECTOR (12 downto 0);
            wr_data : in STD_LOGIC_VECTOR (15 downto 0);
-           rd_addr : out STD_LOGIC_VECTOR (12 downto 0);
+           rd_addr : in STD_LOGIC_VECTOR (12 downto 0);
            rd_data : out STD_LOGIC_VECTOR (15 downto 0));
 end FrameBuffer;
 

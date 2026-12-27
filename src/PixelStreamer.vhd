@@ -50,6 +50,8 @@ begin
         win_idx <= 0; 
         pix_cnt <= (others => '0');
     elsif rising_edge(clk) then
+        spi_start <= '0'; 
+        frame_done <= '0';
         case state is
             when IDLE =>
                 if init_done = '1' and picture_ready = '1' then
@@ -105,6 +107,11 @@ begin
         end case;
         if render_done = '1' then
             picture_ready <= '1';
+        end if;
+        --if the power switch is turrned off while a frame is being sent
+        if init_done = '0' then
+            state <= IDLE;
+            picture_ready <= '1'; --the frame restarts when the display is back
         end if;
     end if;
 end process; 
