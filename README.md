@@ -45,21 +45,7 @@ point (up to 3 per player).
 
 ## Design overview
 
-```text
-Buttons / switch --> InputCond (synchronizer + debouncer)
-                          |
-                          v
-                      GameTop (GameLogic + Mode)
-                          |   render_start, scene, ball / paddle / score values
-                          v
-                       Renderer --> FrameBuffer (96x64 x 16 bit, block RAM)
-                                         |
-                                         v
-                                   PixelStreamer --+
-                                                   +--> MUX --> SPIController --> Pmod OLEDrgb
-         PowerSequenceInitializer (+ Timer) -------+
-         (also drives PMODEN, RES, VCCEN)
-```
+![Block diagram of the design](docs/ProjectLayout.png)
 
 | Module | Role |
 |---|---|
