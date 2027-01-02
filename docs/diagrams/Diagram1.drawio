@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="8XtQoVzZqTiGTM17_3qU">
-    <mxGraphModel dx="576" dy="669" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1100" dy="1277" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -89,7 +89,7 @@
         <mxCell id="sc8i7x4hoxSAIn8PT3Dg-2" edge="1" parent="1" source="3HSa_a3xmKemUCEUJDik-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="TC2Vpf4NHAyhgMi7nOcG-2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="3HSa_a3xmKemUCEUJDik-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Power Sequence Intializer FSM" vertex="1">
+        <mxCell id="3HSa_a3xmKemUCEUJDik-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Power Sequence Initializer FSM" vertex="1">
           <mxGeometry height="60" width="120" x="320" y="300" as="geometry" />
         </mxCell>
         <mxCell id="3HSa_a3xmKemUCEUJDik-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;color: rgb(102, 102, 102); font-size: 8px;&quot;&gt;VCCEN, PMODEN, RES&lt;/font&gt;" vertex="1">
@@ -753,9 +753,6 @@
         <mxCell id="U0cPkncs_oAAYaE27eNK-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="RES" vertex="1">
           <mxGeometry height="30" width="70" x="520" y="961" as="geometry" />
         </mxCell>
-        <mxCell id="U0cPkncs_oAAYaE27eNK-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p dir=&quot;ltr&quot; style=&quot;text-align: justify;&quot;&gt;&lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;frame_done&lt;/i&gt;&lt;/font&gt;&lt;/code&gt; is a one-cycle pulse from the Pixel Streamer that means &quot;just finished sending a whole picture to the display.” The Game FSM uses it as its clock tick:&amp;nbsp;it waits for &lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;frame_done&lt;/i&gt;&lt;/font&gt;&lt;/code&gt;, then does one update (move paddles, move ball, check collisions), asks the renderer to redraw, and waits for the next &lt;code dir=&quot;ltr&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;frame_done&lt;/i&gt;&lt;/font&gt;&lt;/code&gt;. That way:&lt;/p&gt;&lt;ul dir=&quot;ltr&quot;&gt;&lt;li style=&quot;text-align: justify;&quot;&gt;the game speed is tied to the display speed (about 50 to 60 updates per second),&lt;/li&gt;&lt;li style=&quot;text-align: justify;&quot;&gt;we don’t need a separate timer for the game,&lt;/li&gt;&lt;li style=&quot;text-align: justify;&quot;&gt;the ball speed is just “pixels per frame”.&lt;/li&gt;&lt;/ul&gt;&lt;p dir=&quot;ltr&quot; style=&quot;text-align: justify;&quot;&gt;&lt;code dir=&quot;ltr&quot; style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&lt;i&gt;render_start&lt;/i&gt;&lt;/font&gt;&lt;/code&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp;is a one-cycle pulse: it goes high for exactly one clock cycle to say &quot;draw now&quot;, then returns to 0&lt;/span&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="160" width="490" x="1515" y="2000" as="geometry" />
-        </mxCell>
         <mxCell id="_iGAJWwx_r4FADXdRGtx-17" edge="1" parent="1" source="3HSa_a3xmKemUCEUJDik-12" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="3HSa_a3xmKemUCEUJDik-2" value="">
           <mxGeometry height="50" relative="1" width="50" x="-0.1504" as="geometry">
             <Array as="points">
@@ -1073,9 +1070,6 @@
         </mxCell>
         <mxCell id="sc8i7x4hoxSAIn8PT3Dg-116" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="scene = END" vertex="1">
           <mxGeometry height="30" width="80" x="2360" y="1985" as="geometry" />
-        </mxCell>
-        <mxCell id="sc8i7x4hoxSAIn8PT3Dg-120" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div&gt;case mode is&lt;/div&gt;&lt;div&gt;&amp;nbsp; when TITLE =&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; if btn_c = &#39;1&#39; then&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; mode &amp;lt;= SERVE;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; serve_cnt &amp;lt;= 0;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; end if;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; when SERVE =&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; serve_cnt &amp;lt;= serve_cnt + 1;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; if serve_cnt = N then&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; mode &amp;lt;= PLAY;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; end if;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; when PLAY =&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; -- move paddles, move ball, check collisions&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; -- if a miss: score++, then mode &amp;lt;= SERVE or GAME_END&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; when GAME_END =&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; if btn_c = &#39;1&#39; then&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; mode &amp;lt;= TITLE;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; end if;&lt;/div&gt;&lt;div&gt;end case;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="320" width="340" x="2070" y="2080" as="geometry" />
         </mxCell>
         <mxCell id="QxBukPFVxxpMvdvWyPH8-1" edge="1" parent="1" source="QxBukPFVxxpMvdvWyPH8-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="QxBukPFVxxpMvdvWyPH8-20">
           <mxGeometry relative="1" as="geometry">

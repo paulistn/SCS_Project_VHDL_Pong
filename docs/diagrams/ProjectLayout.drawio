@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="yqLVhiDrozuwkcSnlQCj">
-    <mxGraphModel dx="1513" dy="1756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1320" dy="1533" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -89,7 +89,7 @@
         <mxCell id="e7lejcUyfrgevYuq7Ai_-18" edge="1" parent="1" source="e7lejcUyfrgevYuq7Ai_-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="e7lejcUyfrgevYuq7Ai_-50">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7lejcUyfrgevYuq7Ai_-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Power Sequence Intializer FSM" vertex="1">
+        <mxCell id="e7lejcUyfrgevYuq7Ai_-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Power Sequence Initializer FSM" vertex="1">
           <mxGeometry height="60" width="120" x="243" y="249" as="geometry" />
         </mxCell>
         <mxCell id="e7lejcUyfrgevYuq7Ai_-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;color: rgb(102, 102, 102); font-size: 8px;&quot;&gt;VCCEN, PMODEN, RES&lt;/font&gt;" vertex="1">
