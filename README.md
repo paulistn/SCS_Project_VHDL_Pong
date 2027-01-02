@@ -125,7 +125,3 @@ constrs/  Nexys A7 pin constraints (when added)
 - [Pmod OLEDrgb Reference Manual](https://digilent.com/reference/pmod/pmodoledrgb/reference-manual)
 - [SSD1331 datasheet](https://cdn-shop.adafruit.com/datasheets/SSD1331_1.2.pdf)
 - [Digilent Pmod interface specification](https://digilent.com/reference/pmod/specification)
-
-## Authors
-
-Claudia Teodora Chira and Paul Stan
